@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie de paysages du Maroc</title>
+  <style>
+body {
+  margin: 0;
+  padding: 1.5rem;
+  background: #102a43;
+  color: #ffffff;
+  font-family: Georgia, serif;
+}
+main { max-width: 48rem; margin: 0 auto; text-align: center; }
+#image {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: #243b53 center / cover no-repeat;
+  font-size: 1.25rem;
+  text-shadow: 0 0 6px #000000, 0 0 3px #000000;
+}
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.preview { width: 100%; cursor: pointer; border: 4px solid transparent; box-sizing: border-box; }
+.preview:hover, .preview:focus { border-color: #ffd166; outline: none; }
+  </style>
+  <script>
+const TEXTE_PAR_DEFAUT = "Survolez une image, ou utilisez la touche Tab, pour l’afficher ici.";
+
+// Affiche en grand l'image survolée ou sélectionnée au clavier
+function upDate(previewPic) {
+  const zone = document.getElementById("image");
+  zone.textContent = previewPic.alt;
+  zone.style.backgroundImage = "url('" + previewPic.src + "')";
+}
+
+// Remet la zone d'affichage dans son état initial
+function unDo() {
+  const zone = document.getElementById("image");
+  zone.textContent = TEXTE_PAR_DEFAUT;
+  zone.style.backgroundImage = "";
+}
+
+// Appelée au chargement : rend chaque image accessible au clavier
+function ajouterTabindex() {
+  console.log("Page chargée : ajout des attributs tabindex");
+  const images = document.querySelectorAll(".preview");
+  for (let i = 0; i < images.length; i++) {
+    images[i].setAttribute("tabindex", "0");
+  }
+}
+  </script>
+</head>
+<body onload="ajouterTabindex()">
+  <main>
+    <h1>Paysages du Maroc</h1>
+    <div id="image" aria-live="polite">Survolez une image, ou utilisez la touche Tab, pour l’afficher ici.</div>
+    <div class="galerie">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmNmIwNmEiLz48Y2lyY2xlIGN4PSI0NDAiIGN5PSIxMTAiIHI9IjU1IiBmaWxsPSIjZmZmMWMxIi8+PHBhdGggZD0iTTAgMjYwUTE2MCAxNzAgMzMwIDI3MFQ2MDAgMjQwVjQwMEgwWiIgZmlsbD0iI2Q5ODIyYiIvPjxwYXRoIGQ9Ik0wIDM0MFEyMjAgMjUwIDQyMCAzMzBUNjAwIDMyMFY0MDBIMFoiIGZpbGw9IiNhOTVhMWMiLz48L3N2Zz4K" alt="Dunes du désert sous un grand soleil" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiM4ZWM1ZTgiLz48cGF0aCBkPSJNMCAzMzBMMTcwIDEwMEwzMzAgMzMwWiIgZmlsbD0iIzRiNWQ3MyIvPjxwYXRoIGQ9Ik0yMDAgMzMwTDQwMCA2MEw2MDAgMzMwWiIgZmlsbD0iIzM1NDY1YyIvPjxwYXRoIGQ9Ik00MDAgNjBMMzUwIDEyOEwzODUgMTE1TDQxMCAxNDBMNDUwIDEyOFoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTcwIDEwMEwxMzAgMTU0TDE3NSAxNDBMMjEwIDE1NloiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMCAzMTBINjAwVjQwMEgwWiIgZmlsbD0iIzRmNzk0MiIvPjwvc3ZnPgo=" alt="Sommets enneigés des montagnes de l’Atlas" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMjhjNmYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIyNDAiIHI9IjcwIiBmaWxsPSIjZmZkMTY2Ii8+PHBhdGggZD0iTTAgMjQwSDYwMFY0MDBIMFoiIGZpbGw9IiMxZDVjODUiLz48cGF0aCBkPSJNMzgwIDI5MEg1MDBMNDgwIDMyMEg0MDBaIiBmaWxsPSIjM2IyNDE4Ii8+PHBhdGggZD0iTTQ0MCAxNzBWMjg1SDM4NVoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNDQ4IDE5MFYyODVINDkwWiIgZmlsbD0iI2VlZSIvPjwvc3ZnPgo=" alt="Voilier sur l’océan au coucher du soleil" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNiZmUzZjAiLz48cGF0aCBkPSJNMCAyODBINjAwVjQwMEgwWiIgZmlsbD0iI2UzYjg3MyIvPjxlbGxpcHNlIGN4PSIzMzAiIGN5PSIzMzAiIHJ4PSIxODAiIHJ5PSIzNSIgZmlsbD0iIzJhOWJiNSIvPjxwYXRoIGQ9Ik0yODUgMzEwUTMxMCAyMjAgMjkyIDEzNUwzMTAgMTM1UTMzMiAyMjAgMzA1IDMxMFoiIGZpbGw9IiM3YTUyMzAiLz48cGF0aCBkPSJNMzAwIDEzMFEyMjAgODAgMTcwIDE1MFEyNDAgMTIwIDMwMCAxNDBaIiBmaWxsPSIjMmQ2YTM1Ii8+PHBhdGggZD0iTTMwMCAxMzBRMzgwIDcwIDQ0MCAxNDBRMzcwIDEyMCAzMDAgMTQyWiIgZmlsbD0iIzJkNmEzNSIvPjxwYXRoIGQ9Ik0zMDAgMTM1UTI5MCA1MCAyMTAgNTBRMjgwIDgwIDI5MiAxNDBaIiBmaWxsPSIjMmQ2YTM1Ii8+PHBhdGggZD0iTTMwMCAxMzVRMzMwIDUwIDQxMCA2MFEzMzAgODUgMzEwIDE0MFoiIGZpbGw9IiMyZDZhMzUiLz48L3N2Zz4K" alt="Palmier au bord d’une oasis" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNjZmU4ZmYiLz48cmVjdCB4PSIyMCIgeT0iMTUwIiB3aWR0aD0iMTI1IiBoZWlnaHQ9IjI1MCIgZmlsbD0iIzJmNmZiMyIvPjxwYXRoIGQ9Ik02MCA0MDBWMzMwUTgyIDI5MCAxMDUgMzMwVjQwMFoiIGZpbGw9IiMwZDJiNDUiLz48cmVjdCB4PSI0NSIgeT0iMTg1IiB3aWR0aD0iMzAiIGhlaWdodD0iMzUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5NSIgeT0iMTg1IiB3aWR0aD0iMzAiIGhlaWdodD0iMzUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxNjUiIHk9IjkwIiB3aWR0aD0iMTI1IiBoZWlnaHQ9IjMxMCIgZmlsbD0iIzRhOTBkOSIvPjxwYXRoIGQ9Ik0yMDUgNDAwVjMzMFEyMjcgMjkwIDI1MCAzMzBWNDAwWiIgZmlsbD0iIzBkMmI0NSIvPjxyZWN0IHg9IjE5MCIgeT0iMTI1IiB3aWR0aD0iMzAiIGhlaWdodD0iMzUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyNDAiIHk9IjEyNSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM1IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMzEwIiB5PSIxNzAiIHdpZHRoPSIxMjUiIGhlaWdodD0iMjMwIiBmaWxsPSIjMWY1NjhmIi8+PHBhdGggZD0iTTM1MCA0MDBWMzMwUTM3MiAyOTAgMzk1IDMzMFY0MDBaIiBmaWxsPSIjMGQyYjQ1Ii8+PHJlY3QgeD0iMzM1IiB5PSIyMDUiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjM4NSIgeT0iMjA1IiB3aWR0aD0iMzAiIGhlaWdodD0iMzUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI0NTUiIHk9IjEyMCIgd2lkdGg9IjEyNSIgaGVpZ2h0PSIyODAiIGZpbGw9IiMzYjdmYzQiLz48cGF0aCBkPSJNNDk1IDQwMFYzMzBRNTE3IDI5MCA1NDAgMzMwVjQwMFoiIGZpbGw9IiMwZDJiNDUiLz48cmVjdCB4PSI0ODAiIHk9IjE1NSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM1IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTMwIiB5PSIxNTUiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=" alt="Maisons bleues d’une médina avec leurs portes" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMwYjFkM2EiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTQwIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxMjAiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzODAiIGN5PSI0MCIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjkwIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjAwIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSIyMjAiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NDAiIGN5PSIxMDAiIHI9IjQ1IiBmaWxsPSIjZmZlOGEzIi8+PGNpcmNsZSBjeD0iNDYwIiBjeT0iODgiIHI9IjQwIiBmaWxsPSIjMGIxZDNhIi8+PHBhdGggZD0iTTAgMzEwUTE1MCAyMjAgMzMwIDMxMFQ2MDAgMjkwVjQwMEgwWiIgZmlsbD0iIzFjM2I1YSIvPjxwYXRoIGQ9Ik0wIDM3MFEyMDAgMzAwIDQwMCAzNzBUNjAwIDM2MFY0MDBIMFoiIGZpbGw9IiMwNzEyMjYiLz48L3N2Zz4K" alt="Nuit étoilée avec un croissant de lune sur les collines" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    </div>
+  </main>
+</body>
+</html>
